@@ -1,0 +1,77 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    string filename;
+    Node *left, *right;
+};
+
+Node* createNode(string name) {
+    Node* newNode = new Node;
+    newNode->filename = name;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+// Insert file in BST
+Node* insert(Node* root, string name) {
+    if (root == NULL)
+        return createNode(name);
+
+    if (name < root->filename)
+        root->left = insert(root->left, name);
+
+    else if (name > root->filename)
+        root->right = insert(root->right, name);
+
+    return root;
+}
+
+// Inorder Traversal
+void inorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    inorder(root->left);
+    cout << root->filename << " ";
+    inorder(root->right);
+}
+
+// Search file
+bool search(Node* root, string name) {
+    if (root == NULL)
+        return false;
+
+    if (root->filename == name)
+        return true;
+
+    if (name < root->filename)
+        return search(root->left, name);
+
+    return search(root->right, name);
+}
+
+int main() {
+    Node* root = NULL;
+
+    root = insert(root, "Mango");
+    root = insert(root, "Apple");
+    root = insert(root, "Banana");
+    root = insert(root, "Orange");
+    root = insert(root, "Grapes");
+
+    cout << "Files in Alphabetical Order: ";
+    inorder(root);
+
+    string name;
+    cout << "\nEnter file to search: ";
+    cin >> name;
+
+    if (search(root, name))
+        cout << "File Found!";
+    else
+        cout << "File Not Found!";
+
+    return 0;
+}
