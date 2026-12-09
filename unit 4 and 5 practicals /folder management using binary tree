@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    string folder;
+    Node *left, *right;
+};
+
+Node* createNode(string name) {
+    Node* newNode = new Node;
+    newNode->folder = name;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+// Preorder Traversal
+void preorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    cout << root->folder << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+// Search folder
+bool search(Node* root, string name) {
+    if (root == NULL)
+        return false;
+
+    if (root->folder == name)
+        return true;
+
+    return search(root->left, name) ||
+           search(root->right, name);
+}
+
+int main() {
+    Node* root = createNode("Main");
+
+    root->left = createNode("Documents");
+    root->right = createNode("Pictures");
+
+    root->left->left = createNode("Notes");
+    root->left->right = createNode("Assignments");
+
+    root->right->left = createNode("Photos");
+
+    cout << "Folder Structure (Preorder): ";
+    preorder(root);
+
+    string name;
+    cout << "\nEnter folder to search: ";
+    cin >> name;
+
+    if (search(root, name))
+        cout << "Folder Found!";
+    else
+        cout << "Folder Not Found!";
+
+    return 0;
+}
